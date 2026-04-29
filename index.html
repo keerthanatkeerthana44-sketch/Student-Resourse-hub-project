@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Resource Hub - Learn, Build, Get Hired</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #d6b19a;
+            --color-primary-dark: #5e4331;
+            --color-text-dark: #1e1b19;
+            --color-text-muted: #4f453e;
+            --color-border: #d3c3bb;
+            --color-bg-light: #faf2ef;
+            --color-bg-white: #ffffff;
+            --color-bg-dark: #1c1917;
+            --color-success: #52625a;
+            --color-shadow: rgba(0, 0, 0, 0.05);
+            --font-family-display: 'Georgia', serif;
+            --font-family-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-family-mono: 'Courier New', monospace;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family-body);
+            color: var(--color-text-dark);
+            background: linear-gradient(90deg, #fff8f5 0%, #fff8f5 100%),
+                        linear-gradient(90deg, #ffffff 0%, #ffffff 100%);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            backdrop-filter: blur(6px);
+            background: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid rgba(231, 229, 228, 0.5);
+            box-shadow: 0 1px 1px rgba(231, 229, 228, 0.2);
+            z-index: 1000;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-bg-dark);
+            line-height: 1.3;
+            width: 233px;
+        }
+
+        .menu-icon {
+            width: 18px;
+            height: 12px;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        /* Main content offset for fixed header */
+        main {
+            margin-top: 80px;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.7) 0%, rgba(30, 27, 25, 0.8) 100%);
+            color: white;
+            padding: 80px 24px;
+            text-align: center;
+            min-height: 740px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></pattern></defs><rect width="1200" height="600" fill="url(%23grid)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 672px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-family-display);
+            font-size: 48px;
+            line-height: 60px;
+            margin-bottom: 23px;
+            font-weight: bold;
+            letter-spacing: -0.96px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 28.8px;
+            margin-bottom: 16px;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            min-height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-primary-dark);
+            box-shadow: 0px 10px 15px -3px rgba(214, 177, 154, 0.2), 0px 4px 6px -4px rgba(214, 177, 154, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #c9a283;
+            transform: translateY(-2px);
+            box-shadow: 0px 15px 25px -5px rgba(214, 177, 154, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-text-dark);
+            border: 1px solid #81756d;
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(214, 177, 154, 0.1);
+        }
+
+        .hero-buttons-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 24px;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: 33px;
+            box-shadow: 0px 1px 1px var(--color-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:nth-child(1) {
+            background: #f4ece9;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .feature-card:nth-child(1) .feature-icon {
+            background: rgba(214, 177, 154, 0.2);
+            color: #755845;
+        }
+
+        .feature-card:nth-child(2) .feature-icon {
+            background: rgba(163, 189, 196, 0.2);
+            color: #2563eb;
+        }
+
+        .feature-card:nth-child(3) .feature-icon {
+            background: rgba(213, 231, 220, 0.2);
+            color: #52625a;
+        }
+
+        .feature-card:nth-child(4) .feature-icon {
+            background: rgba(255, 220, 198, 0.2);
+            color: #d97706;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            line-height: 31.2px;
+        }
+
+        .feature-card p {
+            color: var(--color-text-muted);
+            font-size: 16px;
+            line-height: 24px;
+        }
+
+        /* Courses Section */
+        .courses {
+            background: #faf2ef;
+            padding: 80px 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-family-display);
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            letter-spacing: -0.32px;
+            line-height: 38.4px;
+        }
+
+        .section-header p {
+            color: var(--color-text-muted);
+            font-size: 16px;
+            line-height: 24px;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .course-card {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+        }
+
+        .course-image {
+            width: 100%;
+            height: 192px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            object-fit: cover;
+        }
+
+        .course-card:nth-child(2) .course-image {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .course-content {
+            padding: 24px;
+        }
+
+        .course-badge {
+            display: inline-block;
+            background: #d5e7dc;
+            color: #58685f;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .course-card:nth-child(2) .course-badge {
+            background: #a3bdc4;
+            color: #344d53;
+        }
+
+        .course-card h4 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            line-height: 28px;
+        }
+
+        .course-card p {
+            color: var(--color-text-muted);
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        .browse-btn {
+            display: flex;
+            justify-content: center;
+            padding: 0 24px;
+        }
+
+        /* Internships Section */
+        .internships {
+            padding: 80px 24px;
+            background: white;
+        }
+
+        .internship-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .internship-item {
+            background: #f4ece9;
+            border: 1px solid rgba(211, 195, 187, 0.3);
+            border-radius: 12px;
+            padding: 21px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .company-avatar {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .company-avatar.google {
+            color: #755845;
+        }
+
+        .company-avatar.figma {
+            color: #2563eb;
+        }
+
+        .company-avatar.notion {
+            color: black;
+        }
+
+        .internship-details {
+            flex: 1;
+        }
+
+        .internship-title {
+            font-weight: bold;
+            color: var(--color-text-dark);
+            font-size: 16px;
+        }
+
+        .internship-company {
+            color: var(--color-text-muted);
+            font-size: 12px;
+        }
+
+        .internship-type {
+            display: inline-block;
+            background: white;
+            color: var(--color-success);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Resume Section */
+        .resume {
+            background: var(--color-bg-dark);
+            color: white;
+            padding: 80px 24px;
+        }
+
+        .resume-content {
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+        }
+
+        .resume-text h2 {
+            font-family: var(--font-family-display);
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 23px;
+            line-height: 38.4px;
+        }
+
+        .resume-text p {
+            color: #a8a29e;
+            font-size: 18px;
+            line-height: 29.25px;
+            margin-bottom: 24px;
+        }
+
+        .resume-image {
+            position: relative;
+            height: 374px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .resume-preview {
+            width: 342px;
+            height: 342px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            box-shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: rotate(2deg);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 24px;
+            background: white;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .contact-header h2 {
+            font-family: var(--font-family-display);
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            line-height: 38.4px;
+        }
+
+        .contact-header p {
+            color: var(--color-text-muted);
+            font-size: 16px;
+            line-height: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 18px 25px;
+            background: #faf2ef;
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            font-family: var(--font-family-body);
+            font-size: 16px;
+            color: var(--color-text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: #6b7280;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(214, 177, 154, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 20px;
+            background: var(--color-primary);
+            color: var(--color-primary-dark);
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            background: #c9a283;
+            transform: translateY(-2px);
+        }
+
+        .form-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .form-message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: none;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .form-message.success {
+            background: #d5e7dc;
+            color: #52625a;
+            display: block;
+        }
+
+        .form-message.error {
+            background: #f87171;
+            color: white;
+            display: block;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: var(--color-primary);
+            color: var(--color-primary-dark);
+            padding: 48px;
+            border-radius: 32px;
+            text-align: center;
+            margin: 0 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 160px;
+            height: 160px;
+            border: 8px solid rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+        }
+
+        .cta::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: -40px;
+            width: 256px;
+            height: 256px;
+            background: rgba(255, 255, 255, 0.05);
+            filter: blur(32px);
+            border-radius: 9999px;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta h2 {
+            font-family: var(--font-family-display);
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 23px;
+            line-height: 60px;
+            letter-spacing: -0.96px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            line-height: 28.8px;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        .cta .btn {
+            background: var(--color-bg-dark);
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            font-size: 14px;
+            box-shadow: 0px 20px 25px -5px rgba(0, 0, 0, 0.1), 0px 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta .btn:hover {
+            background: #0a0a0a;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #fafaf9;
+            border-top: 1px solid #e7e5e4;
+            padding: 81px 32px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-family-display);
+            font-size: 18px;
+            font-style: italic;
+            color: var(--color-text-dark);
+            margin-bottom: 28px;
+        }
+
+        .footer-nav {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+            font-size: 14px;
+            color: #78716c;
+            letter-spacing: 0.35px;
+        }
+
+        .footer-nav a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer-copyright {
+            color: #57534e;
+            font-size: 14px;
+            letter-spacing: 0.35px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .loading {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+                line-height: 45px;
+            }
+
+            .section-header h2 {
+                font-size: 24px;
+                line-height: 32px;
+            }
+
+            .cta h2 {
+                font-size: 36px;
+                line-height: 45px;
+            }
+
+            .hero-buttons-row {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-secondary {
+                flex: auto;
+            }
+
+            .footer-nav {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 0 16px;
+            }
+
+            .hero, .courses, .internships, .contact, .resume {
+                padding: 60px 16px;
+            }
+
+            .cta {
+                margin: 0 16px 60px;
+                padding: 40px 24px;
+            }
+
+            footer {
+                padding: 60px 16px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+                line-height: 36px;
+            }
+
+            .section-header h2 {
+                font-size: 20px;
+                line-height: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                STUDENT RESOURCE<br>HUB
+            </div>
+        </div>
+        <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Everything You Need to Learn, Build, and Get Hired — in One Place</h1>
+                <p>Access free courses, internships, resume templates, and study resources without wasting time.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">Get Notes</button>
+                    <div class="hero-buttons-row">
+                        <button class="btn btn-secondary">Explore Courses</button>
+                        <button class="btn btn-secondary">Find Jobs</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="features-grid">
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">📝</div>
+                    <h3>Notes & Study Materials</h3>
+                    <p>Clear, structured notes to help you understand faster.</p>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">📚</div>
+                    <h3>Free Courses</h3>
+                    <p>Curated courses to build real-world skills.</p>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">💼</div>
+                    <h3>Internships & Jobs</h3>
+                    <p>Verified opportunities for students.</p>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Resume Templates</h3>
+                    <p>ATS-friendly templates that get shortlisted.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section class="courses">
+            <div class="section-header">
+                <h2>Start Learning for Free</h2>
+                <p>Explore high-quality courses in development, design, and more.</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-image"></div>
+                    <div class="course-content">
+                        <div class="course-badge">Web Development</div>
+                        <h4>Modern JavaScript Essentials</h4>
+                        <p>Master the core concepts of ES6+ development.</p>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-image"></div>
+                    <div class="course-content">
+                        <div class="course-badge">Design</div>
+                        <h4>UI/UX Principles 2024</h4>
+                        <p>Learn user-centered design and visual hierarchy.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="browse-btn">
+                <button class="btn btn-primary">Browse Courses</button>
+            </div>
+        </section>
+
+        <!-- Internships Section -->
+        <section class="internships">
+            <div class="section-header">
+                <h2>Find Internships That Matter</h2>
+                <p>Apply to real opportunities that help you gain experience and jumpstart your career in top companies.</p>
+            </div>
+            <div class="internship-list">
+                <div class="internship-item">
+                    <div class="company-avatar google">G</div>
+                    <div class="internship-details">
+                        <div class="internship-title">Software Engineering Intern</div>
+                        <div class="internship-company">Google • Mountain View, CA</div>
+                    </div>
+                    <div class="internship-type">Remote</div>
+                </div>
+                <div class="internship-item">
+                    <div class="company-avatar figma">F</div>
+                    <div class="internship-details">
+                        <div class="internship-title">Product Design Intern</div>
+                        <div class="internship-company">Figma • San Francisco, CA</div>
+                    </div>
+                    <div class="internship-type">Hybrid</div>
+                </div>
+                <div class="internship-item">
+                    <div class="company-avatar notion">X</div>
+                    <div class="internship-details">
+                        <div class="internship-title">Marketing & Growth</div>
+                        <div class="internship-company">Notion • New York, NY</div>
+                    </div>
+                    <div class="internship-type">On-site</div>
+                </div>
+            </div>
+            <div class="browse-btn">
+                <button class="btn btn-primary">View Internships</button>
+            </div>
+        </section>
+
+        <!-- Resume Section -->
+        <section class="resume">
+            <div class="resume-content">
+                <div>
+                    <h2>Build a Resume That Gets You Noticed</h2>
+                    <p>Simple, modern templates designed to pass ATS systems and capture recruiters' attention instantly.</p>
+                    <button class="btn btn-primary">Download Templates</button>
+                </div>
+                <div class="resume-image">
+                    <div class="resume-preview"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact">
+            <div class="contact-header">
+                <h2>Get in Touch</h2>
+                <p>Questions? We're here to help you navigate your academic journey.</p>
+            </div>
+            <form id="contactForm" style="max-width: 600px; margin: 0 auto;">
+                <div class="form-message" id="formMessage"></div>
+                
+                <div class="form-group">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" name="name" class="form-input" placeholder="Your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea id="message" name="message" class="form-textarea" placeholder="How can we help?" required></textarea>
+                </div>
+
+                <button type="submit" class="form-submit">Send Message</button>
+            </form>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="cta-content">
+                <h2>Ready to Take Your Career Seriously?</h2>
+                <p>Stop scrolling. Start building your future today with the web's best student tools.</p>
+                <button class="btn">GET STARTED NOW</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">Student Resource Hub</div>
+        <nav class="footer-nav">
+            <a href="#notes">Notes</a>
+            <a href="#courses">Courses</a>
+            <a href="#internships">Internships</a>
+            <a href="#resumes">Resumes</a>
+            <a href="#contact">Contact</a>
+            <a href="#privacy">Privacy</a>
+        </nav>
+        <div class="footer-copyright">© 2024 Student Resource Hub. An Academic Sanctuary.</div>
+    </footer>
+
+    <script>
+        // Google Sheets Integration
+        const SPREADSHEET_ID = 'YOUR_SPREADSHEET_ID';
+        const API_KEY = 'YOUR_API_KEY';
+        const SHEET_NAME = 'Submissions';
+
+        // Google Apps Script Web App URL
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyJrVi_2uG-iYwT7b1CAd5dhHdmDlrVeCtoZIwxvchZ310DDA669X31BqoNZk6XRrPiuQ/exec';
+
+        // Form submission handler
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const formMessage = document.getElementById('formMessage');
+            const submitBtn = document.querySelector('.form-submit');
+
+            // Validation
+            if (!name || !email || !message) {
+                showMessage('Please fill in all fields', 'error');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showMessage('Please enter a valid email address', 'error');
+                return;
+            }
+
+            // Disable button and show loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.classList.add('loading');
+
+            try {
+                await submitToGoogleAppsScript(name, email, message);
+                
+                // Clear form
+                document.getElementById('contactForm').reset();
+                showMessage('Message sent successfully! We\'ll get back to you soon.', 'success');
+                
+            } catch (error) {
+                console.error('Error submitting form:', error);
+                showMessage('Error sending message. Please try again or contact us directly.', 'error');
+            } finally {
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Message';
+                submitBtn.classList.remove('loading');
+            }
+        });
+
+        // Validate email format
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Show form message
+        function showMessage(message, type) {
+            const formMessage = document.getElementById('formMessage');
+            formMessage.textContent = message;
+            formMessage.className = `form-message ${type}`;
+            
+            // Auto-hide success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    formMessage.className = 'form-message';
+                }, 5000);
+            }
+        }
+
+        // Submit to Google Apps Script
+        async function submitToGoogleAppsScript(name, email, message) {
+            const data = {
+                name: name,
+                email: email,
+                message: message,
+                timestamp: new Date().toISOString()
+            };
+
+            const response = await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (!response.ok && response.status !== 0) {
+                throw new Error('Failed to submit form');
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe cards
+        document.querySelectorAll('.feature-card, .course-card, .internship-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
